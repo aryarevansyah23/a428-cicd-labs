@@ -24,5 +24,21 @@ pipeline {
                 '''
             }
         }
+        stage('Manual Approval') {
+            steps {
+                input message: 'Do you want to deploy?'
+            }
+        }
+        stage('Deply') {
+            steps {
+                sh '''
+                    docker run --rm \
+                      -v "$WORKSPACE":/app \
+                      -w /app \
+                      node:18-buster-slim \
+                      sh -c ./jenkins/scripts/deliver.sh && sleep 60 && ./jenkins/scripts/kill.sh
+                '''
+            }
+        }
     }
 }
