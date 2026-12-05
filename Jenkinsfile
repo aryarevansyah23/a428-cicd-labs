@@ -35,6 +35,7 @@ pipeline {
                     docker run --rm \
                       -v "$WORKSPACE":/app \
                       -w /app \
+                      -e NODE_OPTIONS=--openssl-legacy-provider \
                       node:18-buster-slim \
                       sh -c ./jenkins/scripts/deliver.sh && sleep 60 && ./jenkins/scripts/kill.sh
                 '''
