@@ -32,7 +32,8 @@ pipeline {
         stage('Deply') {
             steps {
                 sh '''
-                    docker run --rm \
+                    docker run --rm -t
+                      -p 3000:3000 \
                       -v "$WORKSPACE":/app \
                       -w /app \
                       -e NODE_OPTIONS=--openssl-legacy-provider \
