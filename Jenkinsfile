@@ -33,7 +33,6 @@ pipeline {
             steps {
                 sh '''
                     docker run --rm -t \
-                      -p 3000:3000 \
                       -v "$WORKSPACE":/app \
                       -w /app \
                       -e CI=true \
